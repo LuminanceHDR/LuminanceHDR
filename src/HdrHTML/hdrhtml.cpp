@@ -579,7 +579,7 @@ void HDRHTMLSet::add_image(int width, int height, float *R, float *G, float *B,
 
     // Load LUT for the basis tone-curves
     ostringstream lut_filename;
-#if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
+#if defined(Q_OS_WIN)
     QString h_t_b = HDRHTMLDIR;
     h_t_b.append("\\hdrhtml_t_b");
     lut_filename << h_t_b.toStdString().c_str() << basis_no + 1 << ".csv";
@@ -795,7 +795,7 @@ void HDRHTMLSet::generate_webpage(const char *page_template,
 
     // Load the table of the opacity coefficients
     ostringstream lut_filename;
-#if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
+#if defined(Q_OS_WIN)
     QString h_c_b = HDRHTMLDIR;
     h_c_b.append("\\hdrhtml_c_b");
     lut_filename << h_c_b.toStdString().c_str() << image_list.front().basis + 1 << ".csv";
